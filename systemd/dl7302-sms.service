@@ -9,7 +9,7 @@ User=dl7302sms
 Group=dl7302sms
 ExecStart=/usr/bin/python3 /opt/dl7302-sms/dl7302_sms_forwarder.py --config /etc/dl7302-sms.env
 StateDirectory=dl7302-sms
-TimeoutStartSec=120
+TimeoutStartSec=50
 Nice=10
 # Hardening
 NoNewPrivileges=yes

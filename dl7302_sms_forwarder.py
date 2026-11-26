@@ -97,7 +97,7 @@ class Config:
         self.min_login_tries = int(os.environ.get("MIN_LOGIN_TRIES_LEFT", "2"))
         self.concat_wait = int(os.environ.get("CONCAT_WAIT_SECONDS", "900"))
         self.timeout = int(os.environ.get("HTTP_TIMEOUT", "15"))
-        self.alert_after_failures = int(os.environ.get("ALERT_AFTER_FAILURES", "6"))
+        self.alert_after_failures = int(os.environ.get("ALERT_AFTER_FAILURES", "30"))
         self.logout_after = env_bool("LOGOUT_AFTER_RUN", True)
         # Identity check done before any login (password is never sent otherwise)
         self.expected_models = [m.strip().upper() for m in os.environ.get(

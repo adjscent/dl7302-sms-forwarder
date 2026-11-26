@@ -1,6 +1,6 @@
 # DL-7302E SMS → Discord forwarder (Raspberry Pi)
 
-Checks the Prolink router's SMS inbox every 5 minutes and posts new messages to a Discord webhook.
+Checks the Prolink router's SMS inbox every minute and posts new messages to a Discord webhook.
 It uses only the Python 3 standard library and runs as a systemd timer that starts on boot.
 
 > Your router at `192.168.1.1` reports firmware `DL-7203E_V2.0.0B17_230424`, so its
@@ -23,7 +23,7 @@ The installer asks for the router admin password and the Discord webhook URL, th
 
 1. Checks the router's identity (firmware model and IMEI) **without logging in**, and pins this router's IMEI.
 2. Tests the login and the webhook.
-3. Enables `dl7302-sms.timer`, which runs 90 s after boot and then every 5 minutes.
+3. Enables `dl7302-sms.timer`, which runs 90 s after boot and then every minute.
 
 Run `sudo ./install.sh` again to upgrade; your config is kept.
 To remove it: `sudo ./install.sh --uninstall` (add `--purge` to also delete the config and state).
@@ -39,7 +39,7 @@ To remove it: `sudo ./install.sh --uninstall` (add `--purge` to also delete the 
   counts as done after Discord accepts it, so if Discord or Wi-Fi is down it's retried on the next run.
 - **First run** forwards only unread SMS, so you don't get your whole inbox history.
   Set `FORWARD_EXISTING_ON_FIRST_RUN=true` to forward everything.
-- **Failure alert.** After 6 failed runs in a row (30 min), it posts one warning to Discord,
+- **Failure alert.** After 30 failed runs in a row (about 30 min), it posts one warning to Discord,
   then a "recovered" message when it works again.
 
 ## Config: `/etc/dl7302-sms.env`

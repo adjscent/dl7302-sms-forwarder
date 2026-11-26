@@ -1,10 +1,10 @@
 [Unit]
-Description=Check DL-7302E router for SMS every 5 minutes
+Description=Check DL-7302E router for SMS every minute
 
 [Timer]
 OnBootSec=90s
-OnUnitActiveSec=5min
-AccuracySec=15s
+OnUnitActiveSec=1min
+AccuracySec=5s
 Persistent=true
 Unit=dl7302-sms.service
 

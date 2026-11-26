@@ -160,7 +160,7 @@ if [ -t 0 ]; then
   fi
 fi
 
-say "Enabling timer (runs 90s after boot, then every 5 minutes)"
+say "Enabling timer (runs 90s after boot, then every minute)"
 systemctl enable --now $APP.timer
 systemctl start $APP.service || warn "first run failed - see: journalctl -u $APP -n 50"
 
