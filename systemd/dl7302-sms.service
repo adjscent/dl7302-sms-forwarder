@@ -1,0 +1,26 @@
+[Unit]
+Description=Forward DL-7302E router SMS to Discord
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=dl7302sms
+Group=dl7302sms
+ExecStart=/usr/bin/python3 /opt/dl7302-sms/dl7302_sms_forwarder.py --config /etc/dl7302-sms.env
+StateDirectory=dl7302-sms
+TimeoutStartSec=120
+Nice=10
+# Hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes

@@ -1,0 +1,22 @@
+# Secrets / local config (real config lives at /etc/dl7302-sms.env on the Pi)
+*.env
+.env*
+!config.env.example
+
+# Runtime state
+state.json
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*~
